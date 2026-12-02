@@ -48,9 +48,13 @@ export BUNDLE_USER_PLUGIN=${XDG_DATA_HOME}/bundle
 #
 # openssl is the other way round. Homebrew ships @3 and @4 side by side because
 # their binary layouts differ, so a library built against @3 cannot load @4.
-# The ruby and python that asdf builds link to @3, which is why the Brewfile
-# names @3 and not the `openssl` alias: that alias moves to @4 one day, and a
-# new machine would then build against the wrong one. Keep the number.
+# The two asdf builds pick differently. python-build tries a fixed list that
+# starts with openssl@3 and leaves out @4, so python links to @3. ruby-build
+# takes the highest installed openssl@* within the range the Ruby version
+# allows (4.0 allows up to 4.x), so ruby links to @4 when @4 is installed;
+# curl and other formulae pull @4 in, though the Brewfile does not name it.
+# Python is why the Brewfile names @3 and not the `openssl` alias: that alias
+# moves to @4 one day, and python would then find no @3. Keep the number.
 export LDFLAGS="-L${HOMEBREW_PREFIX}/opt/icu4c/lib -L${HOMEBREW_PREFIX}/opt/curl/lib"
 export CPPFLAGS="-I${HOMEBREW_PREFIX}/opt/icu4c/include -I${HOMEBREW_PREFIX}/opt/curl/include"
 export PKG_CONFIG_PATH="${HOMEBREW_PREFIX}/opt/icu4c/lib/pkgconfig:${HOMEBREW_PREFIX}/opt/curl/lib/pkgconfig"
