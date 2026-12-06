@@ -24,6 +24,8 @@ brew "herdr"  # core — agent multiplexer that lives in your terminal
 cask "iterm2"  # terminal emulator
 cask "ghostty"  # core — GPU-accelerated terminal, platform-native UI
 
+cask "font-sauce-code-pro-nerd-font"  # core — Source Code Pro with Nerd Font icons, the terminal font now
+
 # Terminal fonts on trial. In a terminal, pick the "Nerd Font Mono" family.
 cask "font-maple-mono-nf-cn"  # rounded, CJK built in at exactly 2 cells
 cask "font-monaspice-nerd-font"  # GitHub's Monaspace, five styles, texture healing
