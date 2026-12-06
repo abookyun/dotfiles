@@ -24,11 +24,21 @@ brew "herdr"  # core — agent multiplexer that lives in your terminal
 cask "iterm2"  # terminal emulator
 cask "ghostty"  # core — GPU-accelerated terminal, platform-native UI
 
+# Terminal fonts on trial. In a terminal, pick the "Nerd Font Mono" family.
+cask "font-maple-mono-nf-cn"  # rounded, CJK built in at exactly 2 cells
+cask "font-monaspice-nerd-font"  # GitHub's Monaspace, five styles, texture healing
+cask "font-jetbrains-mono-nerd-font"  # tall x-height, easy to read
+cask "font-commit-mono-nerd-font"  # neutral, smart kerning
+cask "font-geist-mono-nerd-font"  # Vercel's geometric mono
+cask "font-sarasa-gothic"  # Iosevka + Source Han Sans; use "Sarasa Fixed TC" in a terminal
+
 # brew "zsh-autocomplete"  # real-time type-ahead completion
 # not fast for man: https://github.com/zdharma-continuum/fast-syntax-highlighting/issues/27
 # brew "zsh-fast-syntax-highlighting"  # feature-rich syntax highlighting
 
 # cask "wezterm"  # GPU-accelerated terminal emulator/multiplexer
+# Narrow and good-looking, but 1.1 GB installed
+# cask "font-iosevka-nerd-font"  # narrow mono, fits more columns per pane
 
 # ====================================================================
 # Editors
