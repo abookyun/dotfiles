@@ -47,7 +47,9 @@ Homebrew brings the Xcode command line tools with it, so there is nothing to ins
 
 ### Debian
 
-Debian gets the same dotfiles, for a server rather than a workstation. Install
+Debian gets the same dotfiles, for a server rather than a workstation. It needs
+Debian 13 (trixie) or later: Debian 12 has no eza package, and its fzf is too
+old for `fzf --zsh`, which `.zshrc` runs. Install
 curl and git first, since a minimal Debian has neither. `-b` puts chezmoi in
 `~/.local/bin`, where `.zprofile` finds it:
 

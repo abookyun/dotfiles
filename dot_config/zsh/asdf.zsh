@@ -55,6 +55,11 @@ export BUNDLE_USER_PLUGIN=${XDG_DATA_HOME}/bundle
 # curl and other formulae pull @4 in, though the Brewfile does not name it.
 # Python is why the Brewfile names @3 and not the `openssl` alias: that alias
 # moves to @4 one day, and python would then find no @3. Keep the number.
-export LDFLAGS="-L${HOMEBREW_PREFIX}/opt/icu4c/lib -L${HOMEBREW_PREFIX}/opt/curl/lib"
-export CPPFLAGS="-I${HOMEBREW_PREFIX}/opt/icu4c/include -I${HOMEBREW_PREFIX}/opt/curl/include"
-export PKG_CONFIG_PATH="${HOMEBREW_PREFIX}/opt/icu4c/lib/pkgconfig:${HOMEBREW_PREFIX}/opt/curl/lib/pkgconfig"
+#
+# Without Homebrew (Debian) these would point at /opt/icu4c and the like, so
+# they are left unset there.
+if [ -n "$HOMEBREW_PREFIX" ]; then
+  export LDFLAGS="-L${HOMEBREW_PREFIX}/opt/icu4c/lib -L${HOMEBREW_PREFIX}/opt/curl/lib"
+  export CPPFLAGS="-I${HOMEBREW_PREFIX}/opt/icu4c/include -I${HOMEBREW_PREFIX}/opt/curl/include"
+  export PKG_CONFIG_PATH="${HOMEBREW_PREFIX}/opt/icu4c/lib/pkgconfig:${HOMEBREW_PREFIX}/opt/curl/lib/pkgconfig"
+fi
