@@ -26,8 +26,9 @@ rex.bind("alt+k", "session.previous")
 rex.bind("alt+j", "session.next")
 
 -- ctrl+hjkl moves pane focus, like vim-tmux-navigator in tmux.conf.
--- If the pane runs vim or fzf, the key goes to it. vim moves between its
--- splits and runs `rex focus` at the edge (vim/plugin/rex_navigator.vim).
+-- If the pane runs vim, fzf or tmux, the key goes to it. vim moves between
+-- its splits and runs `rex focus` at the edge (vim/plugin/rex_navigator.vim).
+-- tmux moves between its own panes with the bindings in tmux.conf.
 
 -- Same names as is_vim in tmux.conf: ^g?(view|l?n?vim?x?|fzf)(diff)?$
 local function is_vim(name)
@@ -35,13 +36,17 @@ local function is_vim(name)
   return name == "view" or name == "fzf" or name:match("^l?n?vim?x?$") ~= nil
 end
 
+local function wants_keys(name)
+  return is_vim(name) or name:lower() == "tmux"
+end
+
 local function navigate(direction)
   return function(ctx)
     local info = rex.block.call("com.superlogical.terminal", "process",
       { block_id = ctx.block_id })
     local fg = info and info.foreground
-    if fg and fg.name and is_vim(fg.name) then
-      return false -- send the key to vim
+    if fg and fg.name and wants_keys(fg.name) then
+      return false -- send the key to the program
     end
     rex.session.focus_direction{ direction = direction, wrap = true }
     return true
