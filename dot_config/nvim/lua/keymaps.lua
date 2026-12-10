@@ -24,11 +24,7 @@ keymap("n", "<leader>sm", "<C-w>_<C-w>|", { desc = "Maximize split" })
 keymap("n", "<leader>sr", "<C-w>r", { desc = "Rotate splits" })
 keymap("n", "<leader>sx", "<C-w>x", { desc = "Swap split" })
 
--- Window navigation
-keymap("n", "<C-h>", "<C-w>h", { desc = "Window left" })
-keymap("n", "<C-j>", "<C-w>j", { desc = "Window down" })
-keymap("n", "<C-k>", "<C-w>k", { desc = "Window up" })
-keymap("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+-- Window navigation: ctrl+hjkl is set in plugins/tmux-navigator.lua
 
 -- Move lines in visual mode
 keymap("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
